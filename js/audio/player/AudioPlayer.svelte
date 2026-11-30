@@ -442,8 +442,10 @@
 	}}
 	ontimeupdate={() => {
 		if (!native_player_active || !audio_player) return;
-		playback_position = audio_player.currentTime;
-		old_playback_position = audio_player.currentTime;
+		// WebKit's currentTime advances between two reads.
+		const current_time = audio_player.currentTime;
+		playback_position = current_time;
+		old_playback_position = current_time;
 	}}
 	onloadedmetadata={() => {
 		if (native_player_active && audio_player) {
